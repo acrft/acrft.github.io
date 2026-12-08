@@ -1,8 +1,7 @@
 
 .mods-page {
     width: 100%;
-    display: flex;
-    justify-content: center;
+    display: block;
 }
 
 #mods-container {

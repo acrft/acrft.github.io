@@ -3,148 +3,174 @@ const translations = {
         title: "سيرفر علم كرافت",
         heroLabel: "مجتمع ماينكرافت متعدد اللاعبين",
         heroDescription: "انضم إلى مجتمع AlamCraft واستمتع بتجربة Minecraft مع أصدقائك.",
-        joinNow: "🌐 انضم الآن",
+        joinNow: "انضم الآن",
+        startServer: "تشغيل السيرفر 🚀",
 
-        navHome: "🏠 الرئيسية",
-        navServerStatus: "📡 حالة السيرفر",
-        navConnection: "🌐 الاتصال",
-        navRules: "📜 القوانين",
-        navCommunity: "🔗 المجتمع",
-        navMods: "⚙️ المودات",
-        navDownloads: "📥 التحميلات",
-        navStaff: "👑 المشرفين",
+        navHome: "الرئيسية",
+        navServerStatus: "حالة السيرفر",
+        navConnection: "الاتصال",
+        navRules: "القوانين",
+        navCommunity: "المجتمع",
+        navMods: "المودات",
+        navDownloads: "التحميلات",
+        navStaff: "المشرفين",
         menuOpen: "فتح القائمة",
         changeLanguage: "تغيير اللغة",
 
         serverStatusEyebrow: "معلومات مباشرة",
-        serverStatusTitle: "📡 حالة السيرفر",
+        serverStatusTitle: "حالة السيرفر",
+
         connectionEyebrow: "انضم إلى السيرفر",
-        connectionTitle: "🌐 انضم إلى AlamCraft",
+        connectionTitle: "انضم إلى AlamCraft",
         connectionDescription: "ادخل إلى عالمنا وابدأ مغامرتك مع المجتمع.",
         serverAddress: "عنوان السيرفر",
-
         copyBtn: "نسخ الـ IP",
-        javaVersion: "☕️ جافا:",
-        bedrockVersion: "🛏️ بيدروك:",
-        startServer: "تشغيل السيرفر 🚀",
+        javaVersion: "جافا",
+        bedrockVersion: "بيدروك",
+        howToTitle: "خطوات الانضمام",
+        step1: "افتح ماينكرافت واختار Multiplayer ثم Add Server.",
+        step2: "الصق العنوان amc.falix.gg في خانة Server Address.",
+        step3: "اضغط Join Server وابدأ اللعب مع المجتمع.",
         addBedrock: "إضافة السيرفر إلى ماينكرافت البيدروك",
+        bedrockHint: "لو بتلعب بيدروك، الإضافة بتظبط السيرفر على المنفذ 20288 تلقائيًا.",
 
         rulesEyebrow: "إرشادات المجتمع",
-        rulesTitle: "📜 القوانين",
-        rule1: "1️⃣ ممنوع الهاك و الـ X-Ray 🌐",
-        rule2: "2️⃣ ممنوع بناء اشكال +18 🔞",
-        rule3: "3️⃣ ممنوع السب والشتم 🤬",
-        rule4: "4️⃣ ممنوع طلب أدمن 👑",
-        rule5: "5️⃣ ممنوع الترويج بأي شكل 📢",
-        rule6: "6️⃣ ممنوع السبام في الشات 🤐",
-        rule7: "7️⃣ ممنوع استغلال الجلتشات 🔄",
-        rule8: "8️⃣ للإدارة الحق في اتخاذ القرار ⚖️",
-        punishSystem: "🟥 إنذار 🟩 ⬅️ إنذار 🟨 ⬅️ طرد",
+        rulesTitle: "القوانين",
+        rulesNote: "اقرأ القوانين قبل ما تدخل السيرفر.",
+        rule1: "ممنوع الهاك و الـ X-Ray",
+        rule2: "ممنوع بناء اشكال +18",
+        rule3: "ممنوع السب والشتم",
+        rule4: "ممنوع طلب أدمن",
+        rule5: "ممنوع الترويج بأي شكل",
+        rule6: "ممنوع السبام في الشات",
+        rule7: "ممنوع استغلال الجلتشات",
+        rule8: "للإدارة الحق في اتخاذ القرار",
+        punishTitle: "نظام العقوبات",
+        punishNote: "العقوبة بتزيد مع تكرار المخالفة.",
+        punish1: "إنذار أول",
+        punish2: "إنذار ثاني",
+        punish3: "طرد",
 
         socialEyebrow: "ابقَ على تواصل",
-        linksTitle: "🔗 روابط السيرفر",
+        linksTitle: "روابط السيرفر",
+        communityNote: "كل مجتمعاتنا في مكان واحد، اختار اللي يريحك.",
+        alamchat: "منصة علم شات",
         whatsapp: "قناة الواتساب",
         telegram: "مجموعة التليجرام",
         messenger: "مجموعة الماسينجر",
         discord: "سيرفر الديسكورد",
-        alamchat: "منصة علم شات",
+        instagram: "مجموعة الإنستجرام",
 
-        modsEyebrow: "محتوى السيرفر",
+        exploreEyebrow: "اكتشف",
+        exploreTitle: "المودات والتحميلات",
         modsTitle: "المودات والإضافات",
         modsDescription: "اكتشف الإضافات والمميزات التي تجعل تجربة AlamCraft مختلفة.",
-        exploreMods: "📦 استكشف المودات",
-
-        downloadEyebrow: "مركز التحميل",
+        exploreMods: "استكشف المودات",
         downloadTitle: "مركز التحميل",
         downloadDescription: "اعثر على إصدارات Minecraft والملفات المتاحة.",
         downloadCenterBtn: "مركز التحميل",
 
         teamEyebrow: "الفريق",
-        adminsTitle: "👑 المشرفين",
-        adminsNames: "❄️👑 علَم جيمر ☘️، ثعلوب 🦊، ملك الجليد",
+        adminsTitle: "المشرفين",
+        admin1: "علَم جيمر ☘️",
+        admin2: "ثعلوب",
+        admin3: "ملك الجليد",
 
         copyright: "© 2026 AlamCraft Server",
         footerTagline: "صُنع من أجل مجتمع AlamCraft.",
-        toastMsg: "✔ تم نسخ  الـ IP السيرفر بنجاح",
+        toastMsg: "✔ تم نسخ الـ IP السيرفر بنجاح",
 
-        feature1: "✅ يدعم الجافا و البيدروك",
-        feature2: "✅ قوانين واضحة و عادلة",
-        feature3: "✅ تحديثات مستمرة",
-        feature4: "✅ إدارة نشطة",
+        feature1: "يدعم الجافا و البيدروك",
+        feature2: "قوانين واضحة و عادلة",
+        feature3: "تحديثات مستمرة",
+        feature4: "إدارة نشطة",
     },
 
     en: {
         title: "AMC Server",
         heroLabel: "Minecraft Multiplayer Community",
         heroDescription: "Join the AlamCraft community and enjoy Minecraft with your friends.",
-        joinNow: "🌐 Join Now",
+        joinNow: "Join Now",
+        startServer: "Start Server 🚀",
 
-        navHome: "🏠 Home",
-        navServerStatus: "📡 Server Status",
-        navConnection: "🌐 Connection",
-        navRules: "📜 Rules",
-        navCommunity: "🔗 Community",
-        navMods: "⚙️ Mods",
-        navDownloads: "📥 Downloads",
-        navStaff: "👑 Staff",
+        navHome: "Home",
+        navServerStatus: "Server Status",
+        navConnection: "Connection",
+        navRules: "Rules",
+        navCommunity: "Community",
+        navMods: "Mods",
+        navDownloads: "Downloads",
+        navStaff: "Staff",
         menuOpen: "Open menu",
         changeLanguage: "Change language",
 
-        serverStatusEyebrow: "Live Information",
-        serverStatusTitle: "📡 Server Status",
-        connectionEyebrow: "Join the Server",
-        connectionTitle: "🌐 Join AlamCraft",
+        serverStatusEyebrow: "Live information",
+        serverStatusTitle: "Server Status",
+
+        connectionEyebrow: "Join the server",
+        connectionTitle: "Join AlamCraft",
         connectionDescription: "Enter our world and start your adventure with the community.",
-        serverAddress: "Server Address",
-
+        serverAddress: "Server address",
         copyBtn: "Copy IP",
-        javaVersion: "☕️ Java:",
-        bedrockVersion: "🛏️ Bedrock:",
-        startServer: "Start Server 🚀",
-        addBedrock: "Add Server to Minecraft Bedrock",
+        javaVersion: "Java",
+        bedrockVersion: "Bedrock",
+        howToTitle: "How to join",
+        step1: "Open Minecraft, go to Multiplayer, then Add Server.",
+        step2: "Paste amc.falix.gg into the Server Address field.",
+        step3: "Press Join Server and start playing with the community.",
+        addBedrock: "Add the server to Minecraft Bedrock",
+        bedrockHint: "On Bedrock the button above sets the server up on port 20288 for you.",
 
-        rulesEyebrow: "Community Guidelines",
-        rulesTitle: "📜 Server Rules",
-        rule1: "1️⃣ No Hacking or X-Ray 🌐",
-        rule2: "2️⃣ No +18 builds 🔞",
-        rule3: "3️⃣ No swearing or insults 🤬",
-        rule4: "4️⃣ Do not ask for Admin status 👑",
-        rule5: "5️⃣ No self-promotion of any kind 📢",
-        rule6: "6️⃣ No chat spamming 🤐",
-        rule7: "7️⃣ No exploiting glitches 🔄",
-        rule8: "8️⃣ Staff reserve the right to decide ⚖️",
-        punishSystem: "Warning 🟩 ➡️ Warning 🟨 ➡️ Kick 🟥",
+        rulesEyebrow: "Community guidelines",
+        rulesTitle: "Rules",
+        rulesNote: "Read the rules before you join the server.",
+        rule1: "No hacking or X-Ray",
+        rule2: "No +18 builds",
+        rule3: "No swearing or insults",
+        rule4: "Do not ask for admin",
+        rule5: "No self-promotion of any kind",
+        rule6: "No chat spamming",
+        rule7: "No exploiting glitches",
+        rule8: "Staff have the final say",
+        punishTitle: "Punishments",
+        punishNote: "Each repeat offence moves you one step down.",
+        punish1: "First warning",
+        punish2: "Second warning",
+        punish3: "Kick",
 
-        socialEyebrow: "Stay Connected",
-        linksTitle: "🔗 Server Links",
-        whatsapp: "WhatsApp Channel",
-        telegram: "Telegram Group",
-        messenger: "Messenger Group",
-        discord: "Discord Server",
-        alamchat: "Alam Chat Platform",
+        socialEyebrow: "Stay connected",
+        linksTitle: "Server links",
+        communityNote: "All of our communities in one place, pick whichever suits you.",
+        alamchat: "Alam Chat platform",
+        whatsapp: "WhatsApp channel",
+        telegram: "Telegram group",
+        messenger: "Messenger group",
+        discord: "Discord server",
+        instagram: "Instagram group",
 
-        modsEyebrow: "Server Content",
-        modsTitle: "Mods & Add-ons",
-        modsDescription: "Discover the add-ons and features that make the AlamCraft experience unique.",
-        exploreMods: "📦 Explore Mods",
-
-        downloadEyebrow: "Download Center",
-        downloadTitle: "Download Center",
+        exploreEyebrow: "Explore",
+        exploreTitle: "Mods and downloads",
+        modsTitle: "Mods & add-ons",
+        modsDescription: "Discover the add-ons and features that make AlamCraft different.",
+        exploreMods: "Explore mods",
+        downloadTitle: "Download center",
         downloadDescription: "Find available Minecraft versions and files.",
-        downloadCenterBtn: "Download Center",
+        downloadCenterBtn: "Download center",
 
-        teamEyebrow: "The Team",
-        adminsTitle: "👑 Staff",
-        adminsNames: "AlamGamer ☘️, LostFox 🦊, KingSnow 👑❄️",
+        teamEyebrow: "The team",
+        adminsTitle: "Staff",
+        admin1: "AlamGamer ☘️",
+        admin2: "LostFox",
+        admin3: "KingSnow",
 
         copyright: "© 2026 AlamCraft Server",
         footerTagline: "Built for the AlamCraft community.",
-        toastMsg: "✔ Server IP Copied!",
+        toastMsg: "✔ Server IP copied!",
 
-        feature1: "✅ Java & Bedrock",
-        feature2: "✅ Fair Rules",
-        feature3: "✅ Constant Updates",
-        feature4: "✅ Active Staff",
+        feature1: "Java & Bedrock",
+        feature2: "Clear, fair rules",
+        feature3: "Constant updates",
+        feature4: "Active staff",
     }
 };
 
@@ -154,7 +180,6 @@ const $ = s => document.querySelector(s);
 const toast = $("#toast");
 const sideMenu = $("#sideMenu");
 const menuOverlay = $("#menuOverlay");
-const socialLinks = $(".social-links");
 
 const mcStatus = $("#mc-status");
 const mcPlayers = $("#mc-players");
@@ -218,6 +243,20 @@ async function updateServerStatus() {
     }
 }
 
+function setOfflineUI() {
+    if (mcPlayers) mcPlayers.textContent = "0/0";
+    if (mcPing) mcPing.textContent = "-- ms";
+    if (mcStatus) {
+        mcStatus.textContent = currentLang === "ar" ? "السيرفر غير متاح حاليًا" : "Server is offline";
+    }
+    if (mcOnlinePlayers) mcOnlinePlayers.innerHTML = "";
+
+    document.querySelectorAll(".mc-ping span").forEach(bar => {
+        bar.style.opacity = .18;
+        bar.style.background = "#ff5555";
+    });
+}
+
 let skins = {};
 
 async function loadSkins() {
@@ -258,6 +297,20 @@ function updateContent() {
             el.textContent = value;
         }
     });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+        const key = el.dataset.i18nAria;
+        const value = translations[currentLang][key];
+
+        if (value !== undefined) {
+            el.setAttribute("aria-label", value);
+        }
+    });
+
+    const langCode = document.getElementById("lang-code");
+    if (langCode) {
+        langCode.textContent = currentLang === "ar" ? "EN" : "ع";
+    }
 
     updateServerStatus();
 }
