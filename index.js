@@ -5,6 +5,7 @@ const translations = {
         heroDescription: "انضم إلى مجتمع AlamCraft واستمتع بتجربة Minecraft مع أصدقائك.",
         joinNow: "انضم الآن",
         startServer: "تشغيل السيرفر 🚀",
+        startChecking: "⏳ بتحقق من الطلب...",
 
         navHome: "الرئيسية",
         navServerStatus: "حالة السيرفر",
@@ -92,6 +93,7 @@ const translations = {
         heroDescription: "Join the AlamCraft community and enjoy Minecraft with your friends.",
         joinNow: "Join Now",
         startServer: "Start Server 🚀",
+        startChecking: "⏳ Checking your request...",
 
         navHome: "Home",
         navServerStatus: "Server Status",
@@ -175,6 +177,75 @@ const translations = {
 };
 
 let currentLang = localStorage.getItem("lang") || "ar";
+
+/* ---------------------------------------------------------- bot check
+   SEAM (future Cloudflare Turnstile): set BOT_CHECK to "turnstile", fill
+   TURNSTILE_SITE_KEY, load the Turnstile script in index.html, and flip the
+   worker's verifyBotCheck() to siteverify. Nothing else changes.
+   The "pow" mode needs no keys and no user step: the page asks the worker for
+   a short-lived challenge, solves it in a few milliseconds, and posts it back. */
+const BOT_CHECK = "pow";
+const TURNSTILE_SITE_KEY = "";
+const START_ENDPOINT = "https://hidden-wind-cca1.eldinalam91.workers.dev/";
+
+let turnstileToken = "";
+let turnstileWidget = null;
+
+// Must stay byte-identical to powHash() in the worker.
+function powHash(str) {
+    let h1 = 0x811c9dc5;
+    let h2 = 0x01000193;
+    for (let i = 0; i < str.length; i++) {
+        const c = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ c, 16777619) >>> 0;
+        h2 = Math.imul(h2 + c, 2654435761) >>> 0;
+        h2 = (h2 ^ (h2 >>> 15)) >>> 0;
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) >>> 0;
+    h2 = Math.imul(h2 ^ (h2 >>> 13), 3266489909) >>> 0;
+    return (h1 ^ (h2 >>> 7)) >>> 0;
+}
+
+const startStateText = {
+    ar: {
+        check_missing: "الطلب مش فيه تحقق أمني. حدّث الصفحة وجرب تشغيل السيرفر تاني.",
+        check_invalid: "التحقق الأمني مش صحيح. حدّث الصفحة وجرب تاني.",
+        check_expired: "التحقق الأمني انتهت صلاحيته. جرب تشغيل السيرفر تاني.",
+        check_ip: "التحقق الأمني اتعمل من شبكة تانية. حدّث الصفحة وجرب تاني.",
+        check_failed: "التحقق الأمني فشل. جرب تشغيل السيرفر تاني.",
+        check_unconfigured: "التحقق الأمني مش متظبط دلوقتي، فالسيرفر مش هيتشغل.",
+        check_offline: "مش قادر أوصل للتحقق الأمني. اتأكد إن النت شغال وجرب تاني.",
+        limited: "طلبات كتير على الزرار. استنى دقيقة وجرب تاني.",
+        starting: "السيرفر بيقوم دلوقتي 🚀 استنى دقيقة أو اتنين وجرب تدخل amc.falix.gg",
+        running: "السيرفر شغال أصلاً ✅ ادخل من amc.falix.gg",
+        busy: "السيرفر مشغول بحاجة تانية دلوقتي. استنى شوية وجرب تاني.",
+        verify: "🔒 فاليكس طلب تأكيد بشري قبل التشغيل. افتح الرابط ده واضغط Start the server.",
+        rate: "فاليكس مشغول دلوقتي (طلبات كتير). جرب بعد شوية.",
+        busy_node: "فاليكس مشغول دلوقتي. جرب بعد شوية.",
+        unreachable: "مش قادر أوصل لفاليكس دلوقتي. جرب تاني بعد شوية.",
+        auth: "مش قادر أوصل لصلاحية التشغيل. بلغني وأنا أظبطها.",
+        error: "حصلت مشكلة وأنا بشغل السيرفر. جرب تاني."
+    },
+    en: {
+        check_missing: "This request has no security check. Reload the page and try again.",
+        check_invalid: "The security check was not valid. Reload the page and try again.",
+        check_expired: "The security check expired. Try starting the server again.",
+        check_ip: "The security check was made from another network. Reload the page and try again.",
+        check_failed: "The security check failed. Try starting the server again.",
+        check_unconfigured: "The security check is not set up right now, so the server will not start.",
+        check_offline: "Could not reach the security check. Check your connection and try again.",
+        limited: "Too many presses. Wait a minute and try again.",
+        starting: "The server is starting 🚀 Wait a minute or two, then join amc.falix.gg",
+        running: "The server is already running ✅ Join at amc.falix.gg",
+        busy: "The server is busy right now. Wait a bit and try again.",
+        verify: "🔒 Falix asked for a human check before starting. Open this link and press Start the server.",
+        rate: "Falix is busy right now (too many requests). Try again shortly.",
+        busy_node: "Falix is busy right now. Try again shortly.",
+        unreachable: "Could not reach Falix right now. Try again shortly.",
+        auth: "Could not use the start permission. Let me know and I will fix it.",
+        error: "Something went wrong while starting the server. Try again."
+    }
+};
 
 const $ = s => document.querySelector(s);
 const toast = $("#toast");
@@ -319,6 +390,7 @@ function toggleLanguage() {
     currentLang = currentLang === "ar" ? "en" : "ar";
     localStorage.setItem("lang", currentLang);
     updateContent();
+    if (BOT_CHECK === "turnstile") renderBotCheck();
 }
 
 function copyIP() {
@@ -346,6 +418,65 @@ window.addEventListener("load", () => {
     setInterval(updateServerStatus, 5000);
 });
 
+function startText(key) {
+    const table = startStateText[currentLang] || startStateText.ar;
+    return table[key] || (translations[currentLang] || translations.ar)[key] || "";
+}
+
+function renderBotCheck() {
+    if (BOT_CHECK !== "turnstile") return;
+    const slot = document.getElementById("bot-check-slot");
+    if (!slot || !window.turnstile) return;
+    if (turnstileWidget !== null) {
+        try { window.turnstile.remove(turnstileWidget); } catch (e) {}
+    }
+    turnstileToken = "";
+    turnstileWidget = window.turnstile.render(slot, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: "dark",
+        language: currentLang === "ar" ? "ar" : "en",
+        callback: token => { turnstileToken = token; },
+        "expired-callback": () => { turnstileToken = ""; },
+        "error-callback": () => { turnstileToken = ""; }
+    });
+}
+
+function resetBotCheck() {
+    if (BOT_CHECK !== "turnstile") return;
+    turnstileToken = "";
+    if (window.turnstile && turnstileWidget !== null) {
+        try { window.turnstile.reset(turnstileWidget); } catch (e) {}
+    }
+}
+
+async function getBotProof() {
+    if (BOT_CHECK === "turnstile") {
+        return turnstileToken ? { token: turnstileToken } : null;
+    }
+
+    const res = await fetch(START_ENDPOINT + "challenge", { cache: "no-store" });
+    const data = await res.json();
+    if (!res.ok || !data.c) {
+        const err = new Error("challenge");
+        err.state = (data && data.state) || "check_offline";
+        throw err;
+    }
+
+    const bits = data.d || 20;
+    const base = data.c + ":";
+    let nonce = 0;
+
+    while (true) {
+        const h = powHash(base + nonce);
+        const zeroBits = h === 0 ? 32 : Math.clz32(h);
+        if (zeroBits >= bits) break;
+        nonce += 1;
+        if (nonce % 40000 === 0) await new Promise(r => setTimeout(r, 0));
+    }
+
+    return { c: data.c, n: String(nonce) };
+}
+
 document.getElementById("startServer").onclick = async () => {
     const status = document.getElementById("status");
     const btn = document.getElementById("startServer");
@@ -353,38 +484,48 @@ document.getElementById("startServer").onclick = async () => {
     try {
         btn.disabled = true;
 
+        status.textContent = translations[currentLang].startChecking;
+
+        let proof = null;
+        try {
+            proof = await getBotProof();
+        } catch (e) {
+            status.textContent = startText(e.state) || startText("check_offline");
+            return;
+        }
+
+        if (!proof) {
+            status.textContent = startText("check_missing");
+            return;
+        }
+
         status.textContent = currentLang === "ar"
             ? "⏳ جاري طلب تشغيل السيرفر..."
             : "⏳ Requesting server start...";
 
-        const r = await fetch("https://hidden-wind-cca1.eldinalam91.workers.dev/", {
-            method: "POST"
+        const r = await fetch(START_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(proof)
         });
 
         const data = await r.json().catch(() => ({}));
-        const error = data.error || {};
 
         if (r.ok) {
-            status.textContent = currentLang === "ar"
-                ? "✅ تم إرسال طلب تشغيل السيرفر"
-                : "✅ Server start request sent";
+            status.textContent = startText("starting");
             return;
         }
 
-        if (error.action_url) {
-            status.textContent = currentLang === "ar"
-                ? "🔐 افتح رابط التحقق ثم حاول تشغيل السيرفر مرة أخرى"
-                : "🔐 Complete the verification, then try starting the server again";
-
-            window.open(error.action_url, "_blank");
+        if (data.error && data.error.action_url) {
+            status.textContent = startText("verify");
+            window.open(data.error.action_url, "_blank");
             return;
         }
 
-        status.textContent = error.message ||
+        status.textContent = startText(data.state) ||
+            (data.error && data.error.message) ||
             data.message ||
-            (currentLang === "ar"
-                ? "❌ حدث خطأ أثناء تشغيل السيرفر"
-                : "❌ An error occurred while starting the server");
+            startText("error");
 
     } catch (e) {
         console.error("Start server error:", e);
@@ -395,5 +536,10 @@ document.getElementById("startServer").onclick = async () => {
 
     } finally {
         btn.disabled = false;
+        resetBotCheck();
     }
 };
+
+window.addEventListener("load", () => {
+    if (BOT_CHECK === "turnstile") renderBotCheck();
+});

@@ -1541,3 +1541,16 @@ html[lang="en"] .link-card:hover .link-arrow {
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------- bot check slot
+   Empty unless BOT_CHECK switches to "turnstile" in index.js. */
+
+.bot-check-slot {
+  display: flex;
+  align-items: center;
+  margin: 2px 0 6px;
+}
+
+.bot-check-slot:empty {
+  display: none;
+}
