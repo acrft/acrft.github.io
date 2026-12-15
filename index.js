@@ -20,6 +20,10 @@ const translations = {
 
         serverStatusEyebrow: "معلومات مباشرة",
         serverStatusTitle: "حالة السيرفر",
+        statusChecking: "جاري التحقق من الحالة...",
+        statusOnline: "السيرفر شغال",
+        statusOffline: "السيرفر مقفول حاليًا",
+        statusUnknown: "تعذر التحقق من الحالة دلوقتي",
 
         connectionEyebrow: "انضم إلى السيرفر",
         connectionTitle: "انضم إلى AlamCraft",
@@ -108,6 +112,10 @@ const translations = {
 
         serverStatusEyebrow: "Live information",
         serverStatusTitle: "Server Status",
+        statusChecking: "Checking status...",
+        statusOnline: "Server is online",
+        statusOffline: "Server is offline",
+        statusUnknown: "Couldn't check the status right now",
 
         connectionEyebrow: "Join the server",
         connectionTitle: "Join AlamCraft",
@@ -187,6 +195,9 @@ let currentLang = localStorage.getItem("lang") || "ar";
 const BOT_CHECK = "pow";
 const TURNSTILE_SITE_KEY = "";
 const START_ENDPOINT = "https://hidden-wind-cca1.eldinalam91.workers.dev/";
+// The status card reads through the site's own status worker, which caches the
+// upstream lookup for ~45s. The browser never calls the status API itself.
+const STATUS_ENDPOINT = "https://alamcraft-status.eldinalam91.workers.dev/status";
 
 let turnstileToken = "";
 let turnstileWidget = null;
@@ -262,70 +273,111 @@ function toggleMenu() {
     menuOverlay?.classList.toggle("active");
 }
 
-async function updateServerStatus() {
-    try {
-        const start = performance.now();
-        const res = await fetch("https://api.mcstatus.io/v2/status/java/amc.falix.gg");
-        const data = await res.json();
-        const mcIcon = document.getElementById("mc-icon");
+const STATUS_INTERVAL_MS = 20000;
+const STATUS_RETRY_MS = 5000;
+const STATUS_RETRY_MAX_MS = 30000;
+const STATUS_TIMEOUT_MS = 8000;
 
-        mcIcon.src = data.icon || "images/logo.webp";
-        const motd = Array.isArray(data.motd?.html) ? data.motd.html.join("<br>") : data.motd?.html || "";
-        const ping = Math.round(performance.now() - start);
+let statusTimer = null;
+let statusFailures = 0;
+let statusBusy = false;
 
-        if (!data.online) {
-            setOfflineUI();
-            return;
+function statusText(key) {
+    const table = translations[currentLang] || translations.ar;
+    return table[key] || "";
+}
+
+function paintBars(level, color) {
+    document.querySelectorAll(".mc-ping span").forEach((bar, i) => {
+        bar.style.opacity = i < level ? 1 : .18;
+        bar.style.background = color;
+    });
+}
+
+function renderStatus(data) {
+    const mcIcon = document.getElementById("mc-icon");
+    if (mcIcon && data.icon) mcIcon.src = data.icon;
+
+    const players = data.players || {};
+    const online = players.online || 0;
+    const max = players.max || 0;
+    const ping = typeof data.ping === "number" ? data.ping : null;
+
+    if (mcPlayers) mcPlayers.textContent = `${online}/${max}`;
+    if (mcPing) mcPing.textContent = ping === null ? "—" : `${ping} ms`;
+
+    if (mcStatus) {
+        if (data.online && data.motd) {
+            mcStatus.innerHTML = data.motd;
+        } else {
+            mcStatus.textContent = data.online ? statusText("statusOnline") : statusText("statusOffline");
         }
+    }
 
-        if (mcPlayers) mcPlayers.textContent = `${data.players.online}/${data.players.max}`;
-        if (mcPing) mcPing.textContent = `${ping} ms`;
+    let level = 0;
+    if (data.online) {
+        level = 5;
+        if (ping === null || ping >= 1000) level = 1;
+        else if (ping >= 600) level = 2;
+        else if (ping >= 300) level = 3;
+        else if (ping >= 150) level = 4;
+    }
+    paintBars(level, data.online ? "#55ff55" : "#ff5555");
 
-        const bars = document.querySelectorAll(".mc-ping span");
-        mcStatus.innerHTML = motd;
-
-        let level = 5;
-
-        if (data.online === false) {
-            level = 0;
-        } else if (ping >= 1000) {
-            level = 1;
-        } else if (ping >= 600) {
-            level = 2;
-        } else if (ping >= 300) {
-            level = 3;
-        } else if (ping >= 150) {
-            level = 4;
-        }
-
-        bars.forEach((bar, i) => {
-            bar.style.opacity = i < level ? 1 : .18;
-            bar.style.background = data.online ? "#55ff55" : "#ff5555";
-        });
-
-        if (mcOnlinePlayers) {
-            const players = data.players?.list || [];
-            mcOnlinePlayers.innerHTML = players.map(player =>
-                `<div class="mc-player"><img src="${getHead(player.name_clean)}"><span>${player.name_clean}</span></div>`
-            ).join("");
-        }
-    } catch (e) {
-        setOfflineUI();
+    if (mcOnlinePlayers) {
+        const list = (players.list || []).filter(player => player && player.name);
+        mcOnlinePlayers.innerHTML = list.map(player =>
+            `<div class="mc-player"><img src="${getHead(player.name)}"><span>${player.name}</span></div>`
+        ).join("");
     }
 }
 
-function setOfflineUI() {
-    if (mcPlayers) mcPlayers.textContent = "0/0";
-    if (mcPing) mcPing.textContent = "-- ms";
-    if (mcStatus) {
-        mcStatus.textContent = currentLang === "ar" ? "السيرفر غير متاح حاليًا" : "Server is offline";
-    }
+// Shown when the status could not be read at all: no player numbers, no
+// "offline" claim, just an honest unknown that keeps retrying.
+function setStatusUnknown() {
+    if (mcPlayers) mcPlayers.textContent = "—/—";
+    if (mcPing) mcPing.textContent = "—";
+    if (mcStatus) mcStatus.textContent = statusText("statusUnknown");
     if (mcOnlinePlayers) mcOnlinePlayers.innerHTML = "";
+    paintBars(0, "#8a8a8a");
+}
 
-    document.querySelectorAll(".mc-ping span").forEach(bar => {
-        bar.style.opacity = .18;
-        bar.style.background = "#ff5555";
-    });
+function scheduleStatusRefresh() {
+    clearTimeout(statusTimer);
+    const wait = statusFailures === 0
+        ? STATUS_INTERVAL_MS
+        : Math.min(STATUS_RETRY_MS * statusFailures, STATUS_RETRY_MAX_MS);
+    statusTimer = setTimeout(updateServerStatus, wait);
+}
+
+async function updateServerStatus() {
+    if (statusBusy) return;
+    statusBusy = true;
+
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const abortTimer = controller ? setTimeout(() => controller.abort(), STATUS_TIMEOUT_MS) : null;
+
+    try {
+        const res = await fetch(STATUS_ENDPOINT, {
+            cache: "no-store",
+            signal: controller ? controller.signal : undefined
+        });
+        const data = await res.json().catch(() => null);
+
+        if (!res.ok || !data || typeof data.online !== "boolean") {
+            throw new Error("status unavailable");
+        }
+
+        renderStatus(data);
+        statusFailures = 0;
+    } catch (e) {
+        statusFailures += 1;
+        setStatusUnknown();
+    } finally {
+        if (abortTimer) clearTimeout(abortTimer);
+        statusBusy = false;
+        scheduleStatusRefresh();
+    }
 }
 
 let skins = {};
@@ -415,7 +467,7 @@ window.addEventListener("scroll", () => {
 window.addEventListener("load", () => {
     updateContent();
     loadSkins();
-    setInterval(updateServerStatus, 5000);
+    updateServerStatus();
 });
 
 function startText(key) {
