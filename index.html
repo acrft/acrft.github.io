@@ -189,6 +189,16 @@
                 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.5"/><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H15"/></svg> <span data-i18n="copyBtn">نسخ الـ IP</span>
               </button>
 
+              <div class="ip-chip bedrock-row">
+                <div class="ip-chip-text">
+                  <span class="ip-chip-label" data-i18n="bedrockAddressLabel">عنوان البيدروك</span>
+                  <span class="ip-chip-value" dir="ltr">aemc.wdn.gg:443</span>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="copyText('aemc.wdn.gg:443')">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.5"/><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H15"/></svg> <span data-i18n="bedrockCopy">نسخ</span>
+                </button>
+              </div>
+
               <div class="version-row">
                 <div class="version-pill">
                   <span data-i18n="javaVersion">جافا</span>
@@ -223,7 +233,7 @@
                 class="btn btn-ghost btn-block"
                 onclick="
                   window.open(
-                    'minecraft://?addExternalServer=amc.falix.gg|amc.falix.gg:20288',
+                    'minecraft://?addExternalServer=aemc.wdn.gg|aemc.wdn.gg:443',
                   )
                 "
                 data-i18n="addBedrock"
@@ -231,7 +241,7 @@
                 إضافة السيرفر إلى ماينكرافت البيدروك
               </button>
               <p class="hint" data-i18n="bedrockHint">
-                لو بتلعب بيدروك، الإضافة بتظبط السيرفر على المنفذ 20288 تلقائيًا.
+                لو بتلعب بيدروك، الإضافة بتظبط السيرفر على aemc.wdn.gg والمنفذ 443 تلقائيًا.
               </p>
             </article>
           </div>

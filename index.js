@@ -37,7 +37,9 @@ const translations = {
         step2: "الصق العنوان amc.falix.gg في خانة Server Address.",
         step3: "اضغط Join Server وابدأ اللعب مع المجتمع.",
         addBedrock: "إضافة السيرفر إلى ماينكرافت البيدروك",
-        bedrockHint: "لو بتلعب بيدروك، الإضافة بتظبط السيرفر على المنفذ 20288 تلقائيًا.",
+        bedrockHint: "لو بتلعب بيدروك، الإضافة بتظبط السيرفر على aemc.wdn.gg والمنفذ 443 تلقائيًا.",
+        bedrockAddressLabel: "عنوان البيدروك",
+        bedrockCopy: "نسخ",
 
         rulesEyebrow: "إرشادات المجتمع",
         rulesTitle: "القوانين",
@@ -83,7 +85,7 @@ const translations = {
 
         copyright: "© 2026 AlamCraft Server",
         footerTagline: "صُنع من أجل مجتمع AlamCraft.",
-        toastMsg: "✔ تم نسخ الـ IP السيرفر بنجاح",
+        toastMsg: "✔ تم نسخ {ip} بنجاح",
 
         feature1: "يدعم الجافا و البيدروك",
         feature2: "قوانين واضحة و عادلة",
@@ -129,7 +131,9 @@ const translations = {
         step2: "Paste amc.falix.gg into the Server Address field.",
         step3: "Press Join Server and start playing with the community.",
         addBedrock: "Add the server to Minecraft Bedrock",
-        bedrockHint: "On Bedrock the button above sets the server up on port 20288 for you.",
+        bedrockHint: "On Bedrock the button above adds aemc.wdn.gg on port 443 for you.",
+        bedrockAddressLabel: "Bedrock address",
+        bedrockCopy: "Copy",
 
         rulesEyebrow: "Community guidelines",
         rulesTitle: "Rules",
@@ -175,7 +179,7 @@ const translations = {
 
         copyright: "© 2026 AlamCraft Server",
         footerTagline: "Built for the AlamCraft community.",
-        toastMsg: "✔ Server IP copied!",
+        toastMsg: "✔ {ip} copied!",
 
         feature1: "Java & Bedrock",
         feature2: "Clear, fair rules",
@@ -429,14 +433,20 @@ function toggleLanguage() {
     if (BOT_CHECK === "turnstile") renderBotCheck();
 }
 
-function copyIP() {
-    navigator.clipboard.writeText("amc.falix.gg");
+function copyText(value) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value);
+    }
 
     if (toast) {
-        toast.textContent = translations[currentLang].toastMsg;
+        toast.textContent = (translations[currentLang].toastMsg || "").replace("{ip}", value);
         toast.classList.add("show");
         setTimeout(() => toast.classList.remove("show"), 3000);
     }
+}
+
+function copyIP() {
+    copyText("amc.falix.gg");
 }
 
 window.addEventListener("scroll", () => {
