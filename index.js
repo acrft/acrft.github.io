@@ -4,8 +4,8 @@ const translations = {
         heroLabel: "مجتمع ماينكرافت متعدد اللاعبين",
         heroDescription: "انضم إلى مجتمع AlamCraft واستمتع بتجربة Minecraft مع أصدقائك.",
         joinNow: "انضم الآن",
-        startServer: "تشغيل السيرفر 🚀",
-        startChecking: "⏳ بتحقق من الطلب...",
+        startServer: "تشغيل السيرفر",
+        startChecking: "بتحقق من الطلب...",
 
         navHome: "الرئيسية",
         navServerStatus: "حالة السيرفر",
@@ -59,7 +59,7 @@ const translations = {
         socialEyebrow: "ابقَ على تواصل",
         linksTitle: "روابط السيرفر",
         communityNote: "كل مجتمعاتنا في مكان واحد، اختار اللي يريحك.",
-        alamchat: "منصة علم شات",
+        alamchat: "CloverChat",
         whatsapp: "قناة الواتساب",
         telegram: "مجموعة التليجرام",
         messenger: "مجموعة الماسينجر",
@@ -96,8 +96,8 @@ const translations = {
         heroLabel: "Minecraft Multiplayer Community",
         heroDescription: "Join the AlamCraft community and enjoy Minecraft with your friends.",
         joinNow: "Join Now",
-        startServer: "Start Server 🚀",
-        startChecking: "⏳ Checking your request...",
+        startServer: "Start Server",
+        startChecking: "Checking your request...",
 
         navHome: "Home",
         navServerStatus: "Server Status",
@@ -151,7 +151,7 @@ const translations = {
         socialEyebrow: "Stay connected",
         linksTitle: "Server links",
         communityNote: "All of our communities in one place, pick whichever suits you.",
-        alamchat: "Alam Chat platform",
+        alamchat: "CloverChat",
         whatsapp: "WhatsApp channel",
         telegram: "Telegram group",
         messenger: "Messenger group",
@@ -227,10 +227,10 @@ const startStateText = {
         check_unconfigured: "التحقق الأمني مش متظبط دلوقتي، فالسيرفر مش هيتشغل.",
         check_offline: "مش قادر أوصل للتحقق الأمني. اتأكد إن النت شغال وجرب تاني.",
         limited: "طلبات كتير على الزرار. استنى دقيقة وجرب تاني.",
-        starting: "السيرفر بيقوم دلوقتي 🚀 استنى دقيقة أو اتنين وجرب تدخل amc.falix.gg",
-        running: "السيرفر شغال أصلاً ✅ ادخل من amc.falix.gg",
+        starting: "السيرفر بيقوم دلوقتي، استنى دقيقة أو اتنين وجرب تدخل amc.falix.gg",
+        running: "السيرفر شغال أصلاً، ادخل من amc.falix.gg",
         busy: "السيرفر مشغول بحاجة تانية دلوقتي. استنى شوية وجرب تاني.",
-        verify: "🔒 فاليكس طلب تأكيد بشري قبل التشغيل. افتح الرابط ده واضغط Start the server.",
+        verify: "فاليكس طلب تأكيد بشري قبل التشغيل. افتح الرابط ده واضغط Start the server.",
         rate: "فاليكس مشغول دلوقتي (طلبات كتير). جرب بعد شوية.",
         busy_node: "فاليكس مشغول دلوقتي. جرب بعد شوية.",
         unreachable: "مش قادر أوصل لفاليكس دلوقتي. جرب تاني بعد شوية.",
@@ -246,10 +246,10 @@ const startStateText = {
         check_unconfigured: "The security check is not set up right now, so the server will not start.",
         check_offline: "Could not reach the security check. Check your connection and try again.",
         limited: "Too many presses. Wait a minute and try again.",
-        starting: "The server is starting 🚀 Wait a minute or two, then join amc.falix.gg",
-        running: "The server is already running ✅ Join at amc.falix.gg",
+        starting: "The server is starting. Wait a minute or two, then join amc.falix.gg",
+        running: "The server is already running. Join at amc.falix.gg",
         busy: "The server is busy right now. Wait a bit and try again.",
-        verify: "🔒 Falix asked for a human check before starting. Open this link and press Start the server.",
+        verify: "Falix asked for a human check before starting. Open this link and press Start the server.",
         rate: "Falix is busy right now (too many requests). Try again shortly.",
         busy_node: "Falix is busy right now. Try again shortly.",
         unreachable: "Could not reach Falix right now. Try again shortly.",
@@ -303,8 +303,11 @@ function renderStatus(data) {
     const max = players.max || 0;
     const ping = typeof data.ping === "number" ? data.ping : null;
 
-    if (mcPlayers) mcPlayers.textContent = `${online}/${max}`;
-    if (mcPing) mcPing.textContent = ping === null ? "—" : `${ping} ms`;
+    const dot = document.querySelector(".live-dot");
+    if (dot) dot.classList.toggle("off", !data.online);
+
+    if (mcPlayers) mcPlayers.textContent = data.online ? `${online}/${max}` : "—";
+    if (mcPing) mcPing.textContent = data.online && ping !== null ? `${ping} ms` : "—";
 
     if (mcStatus) {
         if (data.online && data.motd) {
@@ -322,7 +325,7 @@ function renderStatus(data) {
         else if (ping >= 300) level = 3;
         else if (ping >= 150) level = 4;
     }
-    paintBars(level, data.online ? "#55ff55" : "#ff5555");
+    paintBars(level, data.online ? "#55e99d" : "#ff6b6b");
 
     if (mcOnlinePlayers) {
         const list = (players.list || []).filter(player => player && player.name);
@@ -339,7 +342,9 @@ function setStatusUnknown() {
     if (mcPing) mcPing.textContent = "—";
     if (mcStatus) mcStatus.textContent = statusText("statusUnknown");
     if (mcOnlinePlayers) mcOnlinePlayers.innerHTML = "";
-    paintBars(0, "#8a8a8a");
+    paintBars(0, "#7d8f8c");
+    const dot = document.querySelector(".live-dot");
+    if (dot) dot.classList.add("off");
 }
 
 function scheduleStatusRefresh() {
@@ -380,32 +385,11 @@ async function updateServerStatus() {
     }
 }
 
-let skins = {};
-
-async function loadSkins() {
-    try {
-        const res = await fetch(`https://amc1.falix.org/skins.json?t=${Date.now()}`);
-        skins = await res.json();
-    } catch (e) {
-        console.error("loadSkins error:", e);
-        skins = {};
-    }
-}
-
+// Heads come straight from mc-heads.net: the server's own skins.json is served
+// without CORS headers, so the browser could never read it and every load paid
+// for a failed cross-origin request.
 function getHead(player) {
-    const data = skins[player] || skins[player.toLowerCase()];
-
-    if (!data) {
-        return `https://mc-heads.net/avatar/${encodeURIComponent(player)}/16`;
-    }
-
-    try {
-        const decoded = JSON.parse(atob(data.value));
-        const texture = decoded.textures.SKIN.url.split("/").pop();
-        return `https://mc-heads.net/head/${texture}/16`;
-    } catch {
-        return `https://mc-heads.net/avatar/${encodeURIComponent(player)}/16`;
-    }
+    return `https://mc-heads.net/avatar/${encodeURIComponent(player)}/16`;
 }
 
 function updateContent() {
@@ -466,7 +450,6 @@ window.addEventListener("scroll", () => {
 
 window.addEventListener("load", () => {
     updateContent();
-    loadSkins();
     updateServerStatus();
 });
 
@@ -552,8 +535,8 @@ document.getElementById("startServer").onclick = async () => {
         }
 
         status.textContent = currentLang === "ar"
-            ? "⏳ جاري طلب تشغيل السيرفر..."
-            : "⏳ Requesting server start...";
+            ? "جاري طلب تشغيل السيرفر..."
+            : "Requesting server start...";
 
         const r = await fetch(START_ENDPOINT, {
             method: "POST",
@@ -583,8 +566,8 @@ document.getElementById("startServer").onclick = async () => {
         console.error("Start server error:", e);
 
         status.textContent = currentLang === "ar"
-            ? "❌ تعذر الاتصال بالخادم"
-            : "❌ Could not connect to the server";
+            ? "تعذر الاتصال بالخادم"
+            : "Could not connect to the server";
 
     } finally {
         btn.disabled = false;

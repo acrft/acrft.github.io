@@ -1,288 +1,37 @@
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-:root {
-    color-scheme: dark;
-
-    --bg: #080e0b;
-    --surface: #101a14;
-    --surface-light: #17251c;
-
-    --primary: #65c982;
-    --primary-dark: #3da965;
-
-    --text: #f1f5f2;
-    --muted: #a1b0a5;
-    --border: rgba(255,255,255,.08);
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    min-height: 100vh;
-
-    background:
-        radial-gradient(ellipse at 50% -15%, #1d3b29 0%, transparent 55%),
-        var(--bg);
-
-    color: var(--text);
-    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-    line-height: 1.7;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-/* Navigation */
-
-.topbar {
-    width: 100%;
-    padding: 18px max(24px, calc((100% - 1160px) / 2));
-
-    background: rgba(10,24,16,.9);
-    border-bottom: 1px solid var(--border);
-}
-
-.logo {
-    color: var(--text);
-    font-size: 26px;
-    font-weight: 800;
-}
-
-.logo span {
-    color: var(--primary);
-}
-
-/* Main content */
-
-.container {
-    width: min(92%, 1160px);
-    margin: auto;
-    padding: 35px 0 20px;
-}
-
-/* Hero */
-
-.hero {
-    margin-bottom: 30px;
-    padding: clamp(30px, 5vw, 58px);
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-
-    background: linear-gradient(145deg, #172f21, #0d1c13);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-
-    box-shadow: 0 18px 45px rgba(0,0,0,.22);
-}
-
-.hero-left {
-    flex: 1;
-    max-width: 760px;
-}
-
-.hero h1 {
-    margin-bottom: 16px;
-
-    font-size: clamp(32px, 5vw, 52px);
-    line-height: 1.15;
-    font-weight: 800;
-    letter-spacing: -1px;
-}
-
-.hero h1 span {
-    color: var(--primary);
-}
-
-.hero p {
-    max-width: 680px;
-    margin-bottom: 24px;
-
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-.hero-btn {
-    min-height: 50px;
-    padding: 13px 23px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--primary-dark);
-    border-radius: 11px;
-
-    color: #07150c;
-    font-weight: 800;
-
-    transition: .2s ease;
-}
-
-.hero-btn:hover {
-    background: var(--primary);
-    transform: translateY(-2px);
-}
-
-/* Download list */
-
-.posts {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-}
-
-.section-title {
-    margin-bottom: 8px;
-    font-size: clamp(23px, 3vw, 30px);
-    font-weight: 750;
-}
-
-.download-card {
-    padding: 18px 20px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-
-    transition: .2s ease;
-}
-
-.download-card:hover {
-    background: var(--surface-light);
-    border-color: rgba(101,201,130,.35);
-    transform: translateY(-2px);
-}
-
-.card-left {
-    min-width: 0;
-
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.card-left img {
-    width: 68px;
-    height: 68px;
-    flex: 0 0 68px;
-
-    object-fit: cover;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-}
-
-.version {
-    margin-bottom: 4px;
-    color: var(--text);
-    font-size: 21px;
-    font-weight: 750;
-}
-
-.info {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.download-btn {
-    min-width: 130px;
-    padding: 12px 20px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--primary-dark);
-    border-radius: 11px;
-
-    color: #07150c;
-    font-weight: 800;
-    white-space: nowrap;
-
-    transition: .2s ease;
-}
-
-.download-btn:hover {
-    background: var(--primary);
-    transform: translateY(-2px);
-}
-
-/* Footer */
-
-footer {
-    padding: 32px 20px;
-    color: var(--muted);
-    text-align: center;
-    font-size: 13px;
-}
-
-/* Responsive */
-
-@media (max-width: 700px) {
-    .topbar {
-        padding: 16px 5%;
-    }
-
-    .container {
-        padding-top: 22px;
-    }
-
-    .hero {
-        padding: 28px 22px;
-        text-align: center;
-    }
-
-    .download-card {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .download-btn {
-        width: 100%;
-    }
-}
-
-@media (max-width: 420px) {
-    .card-left {
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .card-left img {
-        width: 56px;
-        height: 56px;
-        flex-basis: 56px;
-    }
-
-    .version {
-        font-size: 18px;
-    }
-
-    .info {
-        font-size: 13px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none !important;
-    }
-}
+@font-face{font-family:Tajawal;src:url("fonts/Tajawal-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Tajawal;src:url("fonts/Tajawal-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Tajawal;src:url("fonts/Tajawal-ExtraBold.ttf") format("truetype");font-weight:800 900;font-style:normal;font-display:swap}
+@font-face{font-family:"AC-Pixel";src:url("fonts/Mojangles.ttf") format("truetype");font-weight:400;font-display:swap}
+:root{color-scheme:dark;--bg:#101c20;--surface:#192b31;--surface-2:#20363c;--green:#18cf79;--green-light:#55e99d;--text:#edf5f4;--muted:#a1b4b6;--border:rgba(205,232,226,.11);--shadow:0 24px 70px rgba(0,0,0,.34);--wrap:1140px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:radial-gradient(900px 480px at 78% -10%,rgba(24,185,103,.14),transparent 70%),radial-gradient(700px 420px at 6% 2%,rgba(8,123,114,.12),transparent 72%),var(--bg);color:var(--text);font-family:Tajawal,system-ui,-apple-system,"Segoe UI","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:8px}
+::selection{background:rgba(24,207,121,.3);color:#fff}
+/* header */
+.topbar{position:sticky;top:0;z-index:900;background:rgba(16,28,32,.88);border-bottom:1px solid var(--border);backdrop-filter:blur(18px) saturate(140%)}
+.topbar-inner{width:min(100% - 32px,var(--wrap));min-height:72px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid rgba(32,216,135,.33);background:rgba(32,216,135,.08);padding:2px}
+.brand-name{font-family:"AC-Pixel","Courier New",monospace;font-size:14px;letter-spacing:.06em;color:#dce9e9;line-height:1}
+.back-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);color:#dce9e7;font-size:.84rem;font-weight:800;transition:all .18s ease}
+.back-btn:hover{background:#29434a;border-color:rgba(32,216,135,.22);transform:translateY(-2px)}
+/* page */
+.posts{width:min(100% - 32px,var(--wrap));margin-inline:auto;padding:26px 0 40px;display:flex;flex-direction:column;gap:22px}
+.page-title{margin-bottom:6px;font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;line-height:1.35}
+.page-sub{max-width:60ch;margin-bottom:18px;color:var(--muted);font-size:.95rem}
+.section-title{margin:6px 0 12px;font-size:1.12rem;font-weight:800}
+.download-list{display:flex;flex-direction:column;gap:12px}
+.download-card{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 16px;border-radius:20px;background:rgba(25,43,49,.92);border:1px solid var(--border);transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.download-card:hover{transform:translateY(-2px);background:var(--surface-2);border-color:rgba(32,216,135,.26)}
+.card-left{min-width:0;display:flex;align-items:center;gap:14px}
+.card-left img{width:56px;height:56px;flex:0 0 56px;object-fit:cover;border-radius:14px;border:1px solid var(--border);background:#172a30}
+.version{margin-bottom:2px;font-size:1.02rem;font-weight:800;color:#eef6f5}
+.info{color:var(--muted);font-size:.84rem;line-height:1.7}
+.download-btn{min-width:118px;min-height:42px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(110deg,#24d987,#08ad67);color:#fff;font-size:.82rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;box-shadow:0 8px 20px -12px rgba(25,207,121,.8);transition:transform .18s ease,box-shadow .18s ease}
+.download-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(25,207,121,.9)}
+@media (max-width:700px){.download-card{align-items:stretch;flex-direction:column;gap:12px}.download-btn{width:100%}.posts{padding-top:20px}.topbar-inner{min-height:64px}.brand-logo{width:36px;height:36px}}
+@media (max-width:420px){.card-left img{width:48px;height:48px;flex-basis:48px}.version{font-size:.95rem}.info{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
